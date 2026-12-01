@@ -35,6 +35,7 @@ cp .env.example .env    # 値を入れる
 |---|---|
 | [docs/構成とファイルの役割.md](docs/構成とファイルの役割.md) | 構成・業務フォルダの名前の付け方・各ファイルの役割 |
 | [docs/コードの書き方.md](docs/コードの書き方.md) | コードの書き方 |
+| [docs/XPathの集め方.md](docs/XPathの集め方.md) | ログインしたままの Chrome の画面から XPath を集める手順 |
 | [docs/sdkの決まり.md](docs/sdkの決まり.md) | `sdk/` に置くもの・変えるときに守ること |
 | [docs/ドキュメントの書き方.md](docs/ドキュメントの書き方.md) | ドキュメントとコメントの書き方 |
 | [docs/gitの使い方.md](docs/gitの使い方.md) | リポジトリの持ち方・コミットの書き方・git に入れないもの |
