@@ -2,6 +2,9 @@
 
 要素は既定で XPath で指定する。`by` に `By.CSS_SELECTOR` などを渡せば別の指定方法も使える。
 ドライバ（chromedriver）は Selenium 4.6 以上に入っている Selenium Manager が用意する。
+
+`debugger_address` を渡すと、Chrome を起動せず、`--remote-debugging-port` 付きで起動済みの Chrome に
+つなぐ。手でログインした画面を、ログインしたまま操作・走査するときに使う。
 """
 
 import logging
@@ -22,7 +25,7 @@ logger = logging.getLogger(__name__)
 class WebDriverSession:
     """Chrome を 1 つ起動し、待機付きの操作メソッドを持つ。
 
-    `with` で使うと、抜けるときに Chrome を閉じる。
+    `with` で使うと、抜けるときに Chrome を閉じる。`debugger_address` でつないだ Chrome は閉じず、つなぎを切るだけ。
     Selenium の WebDriver そのものは `driver` で取れる。
     """
 
@@ -33,8 +36,18 @@ class WebDriverSession:
         headless: bool = True,
         wait_timeout: float = 20,
         page_load_timeout: float = 600,
+        debugger_address: str | None = None,
     ) -> None:
         self._wait_timeout = wait_timeout
+        if debugger_address:
+            self._driver: WebDriver = Chrome(options=self._attach_options(debugger_address))
+        else:
+            self._driver = Chrome(options=self._launch_options(download_dir, headless))
+        self._driver.set_page_load_timeout(page_load_timeout)
+        logger.debug("Chrome を用意しました（debugger_address=%s、headless=%s）", debugger_address, headless)
+
+    @staticmethod
+    def _launch_options(download_dir: str | None, headless: bool) -> Options:
         options = Options()
         if headless:
             options.add_argument("--headless=new")
@@ -47,9 +60,14 @@ class WebDriverSession:
                     "download.prompt_for_download": False,
                 },
             )
-        self._driver: WebDriver = Chrome(options=options)
-        self._driver.set_page_load_timeout(page_load_timeout)
-        logger.debug("Chrome を起動しました（headless=%s）", headless)
+        return options
+
+    @staticmethod
+    def _attach_options(debugger_address: str) -> Options:
+        # 起動済みの Chrome につなぐので、headless・窓の大きさ・保存先は起動したときの設定のままになる
+        options = Options()
+        options.debugger_address = debugger_address
+        return options
 
     def __enter__(self) -> "WebDriverSession":
         return self
