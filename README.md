@@ -16,9 +16,7 @@ python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt   # 業務で使うライブラリ（requirements.txt）
 ```
 
-- `pip install -e .` は、`pyproject.toml` を読んで `sdk/` を入れる。これをしないと、業務フォルダで `impl.py` を実行したときに `import sdk` が `ModuleNotFoundError` になり、sdk が使えない
-- `pip install -r requirements.txt` は、業務のコードが使うライブラリを入れる
-- 2 つのファイルの役割の違いは [docs/構成とファイルの役割.md](docs/構成とファイルの役割.md#pyprojecttoml-と-requirementstxt)
+2 つのファイルの役割と、`pip install -e .` をしないと何が起きるかは [docs/構成とファイルの役割.md](docs/構成とファイルの役割.md#pyprojecttoml-と-requirementstxt)。
 
 ## 新しい業務を始める
 

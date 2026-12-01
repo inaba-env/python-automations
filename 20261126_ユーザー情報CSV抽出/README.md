@@ -26,6 +26,6 @@ cp .env.example .env    # ログイン先・ID・パスワードを入れる
 | `--limit N` | 詳細を抜くのを N 件で止める |
 | `--no-headless` | Chrome の画面を出して動かす |
 
-## 直すところ
+## 出力
 
-画面の XPath・CSV の列は `constants.py` にまとめている。画面や CSV の形式が変わったら、まずここを直す。
+- `output/users_YYYYMMDD.csv`：列はユーザーID・氏名・メールアドレス・所属。Excel で開けるよう cp932（Shift_JIS）で書く
