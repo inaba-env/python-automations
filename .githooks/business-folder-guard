@@ -1,0 +1,23 @@
+#!/bin/sh
+# 公開しているひな形のリポジトリに、本物の業務フォルダ（YYYYMMDD_業務名/）を入れないための検査。
+# pre-commit と pre-push から呼ぶ。標準入力で受け取ったパスの一覧に、サンプル以外の業務フォルダがあれば 1 を返す。
+# ひな形そのもの（origin が公開のひな形）でだけ検査する。各自の private リポジトリでは業務フォルダをコミットするので、何もしない。
+
+TEMPLATE_REPO='inaba-env/python-automations'
+SAMPLE_FOLDER='20261126_ユーザー情報CSV抽出'
+
+origin=$(git remote get-url origin 2>/dev/null) || exit 0
+case "$origin" in
+  *"$TEMPLATE_REPO" | *"$TEMPLATE_REPO.git") ;;
+  *) exit 0 ;;
+esac
+
+found=$(grep -E '^[0-9]{8}_[^/]*/' | cut -d/ -f1 | grep -vxF "$SAMPLE_FOLDER" | sort -u)
+[ -z "$found" ] && exit 0
+
+echo "止めました: 公開しているひな形のリポジトリに、業務フォルダが入ろうとしています。" >&2
+echo "$found" | sed 's/^/  - /' >&2
+echo "" >&2
+echo "業務フォルダは、ひな形から作った自分の private リポジトリに置いてください（はじめにやること.md）。" >&2
+echo "サンプルの業務フォルダを足す・名前を変えるときは、.githooks/business-folder-guard の SAMPLE_FOLDER も直してください。" >&2
+exit 1

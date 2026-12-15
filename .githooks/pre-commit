@@ -1,0 +1,5 @@
+#!/bin/sh
+# コミットする前に、公開しているひな形へ業務フォルダを入れようとしていないかを確かめる（business-folder-guard）。
+
+git -c core.quotepath=off diff --cached --name-only --diff-filter=ACMR |
+  "$(dirname "$0")/business-folder-guard"

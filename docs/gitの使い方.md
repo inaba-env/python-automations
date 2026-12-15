@@ -4,6 +4,17 @@
 
 公開している python-automations はひな形で、業務フォルダを入れない。使う人は、ここから作った自分の private リポジトリに、業務フォルダもコミットして運用する。
 
+ひな形のリポジトリ（origin が `inaba-env/python-automations`）では、`.githooks/` のフックが、サンプル（`20261126_ユーザー情報CSV抽出/`）以外の業務フォルダのコミットと push を止める。業務フォルダには依頼文・お客様のシステムの URL や画面の XPath が入り、公開すると誰でも読めてしまうため。
+
+| いつ | フック | すること |
+|---|---|---|
+| `git commit` の前 | `pre-commit` | コミットするファイルに業務フォルダがあれば、コミットを止める |
+| `git push` の前 | `pre-push` | push するコミットに業務フォルダがあれば、push を止める。`git commit --no-verify` で入れたコミットもここで止まる |
+
+- 有効にするには `git config core.hooksPath .githooks`。ひな形を clone して手を入れる人も、clone するたびに実行する
+- 各自の private リポジトリでは、origin が別のリポジトリなので何もしない
+- サンプルの業務フォルダを足す・名前を変えるときは、`.githooks/business-folder-guard` の `SAMPLE_FOLDER` も直す
+
 ## ひな形の更新を取り込む
 
 `sdk/`・`_template/`・`docs/` の更新は、remote の `template`（ひな形）から取り込む。
