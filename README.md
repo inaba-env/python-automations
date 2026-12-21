@@ -31,6 +31,7 @@ cp .env.example .env    # 値を入れる
 
 | ドキュメント | 内容 |
 |---|---|
+| [docs/Claude Codeとの進め方.md](docs/Claude%20Codeとの進め方.md) | 業務を Claude Code と作るときに、何をどの順で頼み、どこで人が判断するか |
 | [docs/構成とファイルの役割.md](docs/構成とファイルの役割.md) | 構成・業務フォルダの名前の付け方・各ファイルの役割 |
 | [docs/コードの書き方.md](docs/コードの書き方.md) | コードの書き方 |
 | [docs/XPathの集め方.md](docs/XPathの集め方.md) | ログインしたままの Chrome の画面から XPath を集める手順 |
