@@ -48,6 +48,7 @@ git merge template/main --allow-unrelated-histories   # 初回だけ --allow-unr
 private リポジトリでも、次のものは入れない。ルートの `.gitignore` で外している。`git add -f` で入れない。
 
 - `.env`（認証情報）。リポジトリを見られる人に ID・パスワードが渡るため
+- サービスアカウントの鍵（JSON ファイル）。リポジトリの外に置き、パスを `.env` に書く（[sdkの決まり.md](sdkの決まり.md#gsheetsclient)）
 - `output/`（実行結果。相手のシステムから取ったデータを含む）
 - `docs/dev/`（自分用の作業メモ。[構成とファイルの役割.md](構成とファイルの役割.md#自分用の作業メモdocsdev)）
 - `.venv/`・`*.egg-info`・`__pycache__/`
